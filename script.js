@@ -10,8 +10,8 @@
     passwordHint: "Hint: Try one of the cute names I call you (Dikuu, Vandrii, Sweetheart) or your own name!",
 
     // When your friendship started (YYYY-MM-DDTHH:MM:SS+05:30)
-    friendshipStartDate: "2025-01-01T00:00:00+05:30",
-    friendshipStartLabel: "Jan 1, 2025",
+    friendshipStartDate: "2026-08-18T00:00:00+05:30",
+    friendshipStartLabel: "Aug 18, 2026",
 
     // Typewriter speed (80ms per char matches design spec; Reveal button lets her skip anytime)
     letterCharMs: 80,
