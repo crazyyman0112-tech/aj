@@ -1,7 +1,7 @@
 (() => {
 // ===== EDIT YOUR WORDS HERE =====
 const MY = {
-  phone: "",  // your WhatsApp number with country code, e.g. "9198XXXXXXXX"
+  phone: "+918200156755",  // your WhatsApp number with country code, e.g. "9198XXXXXXXX"
   memory: "Write your real memory here: the day she showed up for you, what she did, and how it felt.",
   myWish: "I wish you a year that is as kind to you as you are to me.",
   surprise: "One treat of your choice, paid by me 🍫",
