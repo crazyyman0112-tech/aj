@@ -1,0 +1,37 @@
+.glass-panel,.bc,.bc details{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),var(--shadow-dream)}
+.bc{background:var(--glass-strong);color:var(--moon-white);font-family:var(--font-body)}
+.bc h2{font-family:var(--font-display)}
+.px-tint,.px-warp,.px-stars{position:fixed;inset:0;pointer-events:none}
+.px-tint{z-index:1;background-color:rgba(145,169,232,.14);transition:background-color 1.5s}
+[data-world="4"] .px-tint,[data-world="6"] .px-tint{background-color:rgba(20,20,90,.22)}
+[data-world="3"] .px-tint{background-color:rgba(190,210,255,.11)}
+[data-world="8"] .px-tint{background-color:rgba(255,190,200,.13)}
+.px-stars{z-index:1;inset:-25px;transition:transform .4s ease-out}
+.px-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#dce6ff;opacity:.6;animation:px-glow 4s infinite alternate}
+.px-stars .px-fly{width:7px;height:7px;box-shadow:0 0 14px 5px #91a9e8;animation:px-drift 8s infinite alternate ease-in-out}
+.px-warp{z-index:400;opacity:0;background:radial-gradient(circle,#dce6ff,#91a9e8 30%,#0b0719 75%)}
+.px-bit{position:fixed;z-index:450;pointer-events:none;color:#fff;font-size:12px}
+#polaroid-grid>*{box-shadow:0 2px 4px #0006,0 18px 36px #0008;animation:px-float 6s ease-in-out infinite}
+#polaroid-grid>:nth-child(3n+2){animation-delay:-2s}#polaroid-grid>:nth-child(3n){animation-delay:-4s}
+#polaroid-grid>*{position:relative}
+#polaroid-grid>*::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 28px rgba(120,70,30,.22)}
+#lightbox-img{animation:px-zoom .4s ease-out}
+.px-back{font:28px/1.4 var(--font-hand);padding:50px 20px;background:var(--moon-white);color:var(--deep-purple);border-radius:8px}
+.px-pill{display:flex;align-items:center;gap:12px;margin:12px auto;padding:12px 20px;border-radius:99px;border:1px solid #ffffff55;background:var(--deep-purple);color:var(--moon-white);box-shadow:var(--glow-lavender);cursor:pointer}
+.px-wave{display:flex;gap:3px;align-items:center;height:28px}
+.px-wave i{width:3px;height:8px;border-radius:2px;background:var(--soft-blue)}
+.px-pill.on .px-wave i{animation:px-wave 1s infinite ease-in-out}
+.px-caption{font:20px var(--font-hand);text-align:center}
+#launch-secret8-btn,.bc-cert{background-image:linear-gradient(110deg,transparent 40%,#ffffff66 50%,transparent 60%),linear-gradient(120deg,#6c5aa8,#4f67a8);background-size:250% 100%,100% 100%;animation:px-shine 4s linear infinite}
+.px-line{display:inline-block;animation:px-up .9s ease-out both}
+.px-load{position:fixed;inset:0;z-index:500;display:grid;place-items:center;background:var(--midnight-deep);color:#dce6ff;font-size:60px;animation:px-glow .8s infinite alternate}
+@keyframes px-glow{to{opacity:.25}}
+@keyframes px-drift{to{transform:translate(22px,-35px);opacity:.3}}
+@keyframes px-float{50%{translate:0 -7px}}
+@keyframes px-zoom{from{transform:scale(.7);opacity:0}}
+@keyframes px-wave{50%{height:28px}}
+@keyframes px-shine{from{background-position:150% 0,0 0}to{background-position:-100% 0,0 0}}
+@keyframes px-up{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body[data-still="1"] .px-stars i,body[data-still="1"] #polaroid-grid>*{animation:none}
+.bc-fab{bottom:calc(96px + env(safe-area-inset-bottom));padding:9px 13px;font-size:13px}

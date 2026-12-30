@@ -1,0 +1,21 @@
+.bc-fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:150;border:0;border-radius:99px;padding:12px 18px;background:linear-gradient(120deg,#F3A9D0,#A88BE8);color:#17112E;font:600 15px 'DM Sans',sans-serif;box-shadow:0 0 24px #f3a9d088;cursor:pointer}
+.bc{width:min(560px,94vw);max-height:90dvh;overflow:auto;padding:20px;border:1px solid #A88BE866;border-radius:28px;background:radial-gradient(circle at 50% 0,#30204F,#17112E 70%);color:#FFF5FF;font:15px/1.6 'DM Sans',sans-serif;text-align:center}
+.bc::backdrop{background:#0b0719cc;backdrop-filter:blur(6px)}
+.bc h2{font:700 30px 'Playfair Display',serif;margin:8px 0}
+.bc details{margin:10px 0;border-radius:18px;background:#a88be81f;text-align:center}
+.bc summary{padding:14px;cursor:pointer;font:700 22px 'Caveat',cursive;color:#F3A9D0}
+.bc details>div{padding:0 14px 16px}
+.bc-btn{display:inline-block;margin:5px;padding:9px 15px;border:1px solid #F3A9D088;border-radius:99px;background:#30204F;color:#FFF5FF;font:inherit;cursor:pointer;text-decoration:none}
+.bc-close{float:right}
+.bc-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.bc-note,.bc-hand{font:22px/1.4 'Caveat',cursive}
+.bc-big{font-size:44px;min-height:60px}
+.bc-cert{border:3px double #F3A9D0;border-radius:12px;padding:14px}
+.bc-scratch{position:relative;max-width:300px;height:120px;margin:auto;display:grid;place-items:center;border-radius:14px;overflow:hidden;background:#FFF5FF;color:#30204F;font-weight:700}
+.bc-scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.bc-input{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid #A88BE8;background:#17112E;color:#FFF5FF;font:inherit}
+.bc-sky{position:relative;height:130px;overflow:hidden}
+.bc-lantern{position:absolute;bottom:0;font-size:34px;animation:bc-rise 5s ease-out forwards}
+@keyframes bc-rise{to{bottom:100%;opacity:0}}
+.bc-charms span{display:inline-block;margin:0 40px;transition:margin .8s}
+.bc-charms.joined span{margin:0 -4px}

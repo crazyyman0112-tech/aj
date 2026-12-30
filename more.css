@@ -1,0 +1,11 @@
+.mo-ring{width:150px;height:150px;margin:30px auto;border-radius:50%;border:3px solid var(--soft-blue);display:grid;place-items:center;transition:scale 4s;box-shadow:var(--glow-lavender)}
+.mo-sky{width:100%;border-radius:14px}
+.mo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mo-grid button{margin:0;padding:0;aspect-ratio:1;border-radius:10px;overflow:hidden}
+.mo-grid img{width:100%;height:100%;object-fit:cover}
+.mo-wheel{width:150px;height:150px;margin:10px auto;border-radius:50%;background:conic-gradient(#A88BE8,#F3A9D0,#91A9E8,#30204F,#A88BE8);display:grid;place-items:center;font-size:40px;transition:rotate 2s ease-out}
+.mo-star{position:absolute;top:10px}
+.mo-egg{display:block;margin:10px 8px 80px auto;background:none;border:0;opacity:.35;cursor:pointer}
+.mo-thread{position:fixed;right:4px;top:30%;z-index:100;display:flex;flex-direction:column;gap:18px;pointer-events:none}
+.mo-thread i{width:6px;height:6px;border-radius:50%;background:#ffffff40}
+.mo-thread i.lit{background:#fff;box-shadow:0 0 8px 3px #91a9e8}

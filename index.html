@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Her Little Universe — For Dikuu (Anjali)</title>
+  <meta name="description" content="A dreamy midnight-purple and pink moon universe made especially for Anjali — Dikuu, Vandrii, and Sweetheart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="extras.css" />
+  <link rel="stylesheet" href="polish.css" />
+  <link rel="stylesheet" href="more.css" />
+</head>
+<body data-world="1">
+  <!-- Single Unified Performance-Aware Canvas (Starfield, Cursor Trail, Sparkles, Warp Tunnel) -->
+  <canvas id="universe-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Atmospheric Layer: Shifting Giant Moon, Slow Clouds & Floating Tiny Hearts -->
+  <div class="sky-atmosphere" aria-hidden="true">
+    <div class="ambient-moon" id="ambient-moon"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="ambient-hearts" id="ambient-hearts"></div>
+  </div>
+
+  <!-- Optional Easter Egg: Periodic Clickable Shooting Star -->
+  <button
+    class="shooting-star-btn"
+    id="shooting-star-btn"
+    type="button"
+    aria-label="Catch the shooting star for a special wish"
+    title="Make a wish!"
+  >
+    <span class="shooting-star-tail"></span>
+    <span class="shooting-star-head">✦</span>
+  </button>
+
+  <!-- Cinematic Pink Ring & Galaxy Tunnel Transition Overlay (700-1100ms) -->
+  <div class="transition-overlay" id="transition-overlay" aria-hidden="true" hidden>
+    <div class="warp-ring"></div>
+    <div class="warp-ring ring-inner"></div>
+  </div>
+
+  <!-- Full-Screen Hold-Heart Bloom Overlay -->
+  <div class="heart-bloom-overlay" id="heart-bloom-overlay" aria-hidden="true" hidden>
+    <div class="bloom-heart">♡</div>
+    <p class="bloom-caption">Sending a universe of warmth to Dikuu</p>
+  </div>
+
+  <!-- =========================================================
+       SECRET PASSWORD GATE (Before World 01)
+       ========================================================= -->
+  <div class="password-gate" id="password-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card glass-panel" id="gate-card">
+      <div class="gate-moon-emblem" aria-hidden="true">☾</div>
+      <span class="universe-eyebrow">Her Little Universe</span>
+      <h1 class="gate-title" id="gate-title">Only Dikuu / Vandrii can enter</h1>
+      <p class="gate-subtitle">Whisper our secret nickname or word to unlock the sky.</p>
+
+      <form id="gate-form" class="gate-form" novalidate>
+        <label class="sr-only" for="gate-input">Enter secret word</label>
+        <input
+          type="password"
+          id="gate-input"
+          class="gate-input"
+          placeholder="Type the secret word..."
+          autocomplete="off"
+          required
+        />
+        <button class="btn-pink btn-lg gate-submit" type="submit">Enter her universe ✧</button>
+      </form>
+
+      <p class="gate-error" id="gate-error" role="alert" hidden></p>
+
+      <button class="btn-link gate-hint-btn" id="gate-hint-btn" type="button">Need a starlight hint?</button>
+      <p class="gate-hint" id="gate-hint" hidden></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FLOATING UNIVERSE NAVIGATION (Moon + Logo + Orbiting Planet Menu)
+       ========================================================= -->
+  <header class="floating-nav" id="floating-nav" hidden>
+    <!-- Top-Left: Glowing Moon (double-click!) + Logo (click 5x!) -->
+    <div class="nav-left">
+      <button
+        class="nav-moon-orb"
+        id="nav-moon-btn"
+        type="button"
+        aria-label="Glowing moon"
+        title="The moon keeps a secret..."
+      >
+        <span class="moon-orb-inner"></span>
+      </button>
+
+      <button
+        class="logo-btn"
+        id="universe-logo-btn"
+        type="button"
+        aria-label="Her Little Universe"
+      >
+        <span class="logo-line">HER LITTLE</span>
+        <span class="logo-line logo-accent">UNIVERSE</span>
+      </button>
+    </div>
+
+    <!-- Top-Right: Floating Glass Dock + Planet Menu Button -->
+    <div class="nav-right">
+      <button
+        class="dock-pill hold-heart-btn"
+        id="hold-heart-btn"
+        type="button"
+        aria-label="Hold this glowing heart for a surprise"
+        title="Try pressing and holding..."
+      >
+        <span class="heart-glyph" aria-hidden="true">♡</span>
+      </button>
+
+      <button
+        class="dock-pill treasure-pill"
+        id="treasure-pill"
+        type="button"
+        aria-label="Treasure hunt progress"
+        title="Secret Treasure Hunt: find 5 hidden objects!"
+      >
+        <span aria-hidden="true">🗝</span>
+        <span id="treasure-count-text">0/5</span>
+      </button>
+
+      <button
+        class="dock-pill music-toggle"
+        id="music-toggle-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Toggle dreamy background music"
+        title="Toggle background music"
+      >
+        <span id="music-icon" aria-hidden="true">🔇</span>
+      </button>
+
+      <button
+        class="dock-pill motion-toggle"
+        id="motion-toggle-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Toggle reduced motion"
+        title="Reduce or enable animations"
+      >
+        <span id="motion-icon" aria-hidden="true">✧</span>
+      </button>
+
+      <button
+        class="planet-menu-trigger"
+        id="planet-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="planet-orbit-modal"
+        aria-label="Open universe planet menu"
+      >
+        <span class="menu-ring-dot"></span>
+        <span class="menu-ring-dot"></span>
+        <span class="menu-ring-dot"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Orbiting 7-Planet (+ Secret 8th) Navigation Overlay -->
+  <div class="planet-orbit-modal" id="planet-orbit-modal" role="dialog" aria-modal="true" aria-labelledby="orbit-title" hidden>
+    <div class="orbit-backdrop" id="orbit-backdrop"></div>
+    <div class="orbit-panel glass-panel">
+      <button class="modal-close" id="orbit-close-btn" type="button" aria-label="Close planet menu">&times;</button>
+      <span class="universe-eyebrow">Galaxy Map</span>
+      <h2 id="orbit-title" class="orbit-title">Choose a World to Visit</h2>
+      <p class="orbit-sub">Each planet holds a piece of your little universe. Current world glows pink.</p>
+
+      <div class="orbit-ring-stage" id="orbit-ring-stage">
+        <div class="orbit-center-moon" aria-hidden="true">☾</div>
+        <!-- 7 (+1 secret) planets populated cleanly by script.js -->
+      </div>
+
+      <div class="orbit-legend" id="orbit-legend"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN UNIVERSE WORLDS (01 -> 07 + SECRET 08)
+       ========================================================= -->
+  <main class="universe-main" id="universe-main" hidden>
+
+    <!-- =======================================================
+         WORLD 01: WELCOME & THE INVITATION
+         ======================================================= -->
+    <section class="world active" data-world="1" aria-labelledby="w1-title">
+      <div class="world-shell hero-shell">
+        <button
+          class="treasure-item pos-w1-key"
+          type="button"
+          data-treasure-id="key"
+          data-treasure-name="Starlight Key"
+          data-treasure-msg="You found Treasure #1: The Starlight Key! It unlocks all the warmth you bring into my life, Dikuu."
+          aria-label="Hidden Starlight Key"
+        >🗝</button>
+
+        <span class="hero-kicker">A LITTLE WORLD, JUST FOR YOU</span>
+        <h1 class="hero-title" id="w1-title">
+          Welcome to your <span class="dancing-accent">little universe.</span>
+        </h1>
+        <p class="hero-sub">Every star has a story. Every corner holds a surprise.</p>
+
+        <!-- Compact Glass Live Friendship Counter -->
+        <div class="counter-glass" aria-label="Time since our friendship started">
+          <span class="counter-label" id="counter-since-label">Counting smiles since...</span>
+          <div class="counter-row">
+            <div class="cnt-box"><strong id="cnt-days">0</strong><span>Days</span></div>
+            <div class="cnt-box"><strong id="cnt-hours">00</strong><span>Hrs</span></div>
+            <div class="cnt-box"><strong id="cnt-mins">00</strong><span>Min</span></div>
+            <div class="cnt-box"><strong id="cnt-secs">00</strong><span>Sec</span></div>
+          </div>
+        </div>
+
+        <!-- Dreamy Animated Envelope -->
+        <div class="envelope-stage">
+          <div class="dream-envelope" id="envelope" role="button" tabindex="0" aria-label="Open invitation envelope">
+            <div class="env-back"></div>
+            <div class="env-paper">
+              <span class="env-tag">For Dikuu ☾</span>
+              <p class="env-note">Hey you! Someone has a little surprise for you.</p>
+            </div>
+            <div class="env-pocket"></div>
+            <div class="env-flap"></div>
+            <div class="env-seal" aria-hidden="true">♡</div>
+          </div>
+        </div>
+
+        <!-- Countdown Bar -->
+        <div class="countdown-glass" id="countdown-box" hidden aria-live="polite">
+          <p class="countdown-text">Entering Dikuu's sky in <strong id="countdown-num">3</strong>...</p>
+          <div class="countdown-track"><div class="countdown-fill" id="countdown-fill"></div></div>
+        </div>
+
+        <div class="hero-cta-group">
+          <button class="btn-pink btn-lg" id="begin-btn" type="button">Explore the universe ✧</button>
+          <p class="hero-micro-hint">Dedicated to Anjali &bull; my Dikuu, Vandrii &amp; Sweetheart</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         WORLD 02: A LETTER FOR YOU + OPEN WHEN + FUTURE LETTER
+         ======================================================= -->
+    <section class="world" data-world="2" aria-labelledby="w2-title" hidden>
+      <div class="world-shell">
+        <div class="world-heading-block">
+          <span class="universe-eyebrow">World 02 &bull; The Cloud Pavilion</span>
+          <h2 class="world-title" id="w2-title">Letters Kept <span class="dancing-accent">Beneath the Moon</span></h2>
+          <p class="world-sub">One from my heart today, five for every mood, and one sent back from your future self.</p>
+        </div>
+
+        <!-- Personal Typewriter Letter -->
+        <article class="glass-panel letter-glass">
+          <div class="letter-topbar">
+            <span class="letter-salutation">Dear Anjali (my forever Dikuu),</span>
+            <button class="btn-link" id="skip-typewriter-btn" type="button">Reveal full letter</button>
+          </div>
+          <div class="handwritten-letter" id="typewriter-output" aria-live="polite"></div>
+          <p class="letter-coda" id="letter-ending" hidden>But that's not everything...</p>
+        </article>
+
+        <!-- PRIORITY FEATURE: Open When... Letters (5 Digital Envelopes) -->
+        <div class="sub-block">
+          <div class="sub-heading-block">
+            <span class="universe-eyebrow">Always Come Back Here</span>
+            <h3 class="sub-title">Open When... Letters</h3>
+            <p class="sub-desc">Five little digital envelopes waiting whenever you need comfort, laughs, or courage.</p>
+          </div>
+          <div class="open-when-grid" id="open-when-grid"></div>
+        </div>
+
+        <!-- NEW #6: A Letter From the Future -->
+        <div class="sub-block future-letter-wrap">
+          <button
+            class="treasure-item pos-w2-feather"
+            type="button"
+            data-treasure-id="feather"
+            data-treasure-name="Crystal Feather"
+            data-treasure-msg="You found Treasure #2: The Crystal Feather! Never stop dreaming as boldly as you do."
+            aria-label="Hidden Crystal Feather"
+          >🪶</button>
+
+          <article class="glass-panel future-card">
+            <div class="future-seal" aria-hidden="true">✦</div>
+            <span class="universe-eyebrow">Time Capsule &bull; From 2031</span>
+            <h3 class="sub-title">A Letter From the Future</h3>
+            <p class="future-preview">A quiet reminder written as if it traveled back from the woman you're becoming.</p>
+            <button class="btn-glass-pink" id="toggle-future-btn" type="button" aria-expanded="false" aria-controls="future-letter-body">
+              Open letter from future you ✧
+            </button>
+            <div class="future-body handwritten-letter" id="future-letter-body" hidden></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         WORLD 03: YOUR BEAUTIFUL WORLD (7 Real Photos + Timeline)
+         ======================================================= -->
+    <section class="world" data-world="3" aria-labelledby="w3-title" hidden>
+      <div class="world-shell">
+        <div class="world-heading-block row-split">
+          <div>
+            <span class="universe-eyebrow">World 03 &bull; Moonlit Gallery</span>
+            <h2 class="world-title" id="w3-title">Your Beautiful <span class="dancing-accent">World</span></h2>
+            <p class="world-sub">Click any Polaroid to enlarge it, or play the dreamy slideshow.</p>
+          </div>
+          <button class="btn-pink btn-sm" id="slideshow-toggle-btn" type="button">▶ Play Slideshow</button>
+        </div>
+
+        <!-- Slideshow Spotlight -->
+        <div class="glass-panel slideshow-panel" id="slideshow-banner" hidden>
+          <img id="slideshow-img" src="" alt="" />
+          <div class="slideshow-info">
+            <span class="universe-eyebrow" id="slideshow-count">1 / 7</span>
+            <p id="slideshow-caption" class="caveat-caption"></p>
+            <div class="slideshow-actions">
+              <button class="btn-ghost btn-sm" id="slide-prev-btn" type="button">&larr; Prev</button>
+              <button class="btn-ghost btn-sm" id="slide-next-btn" type="button">Next &rarr;</button>
+              <button class="btn-ghost btn-sm" id="slide-stop-btn" type="button">Close</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7 Real Uploaded Polaroid Frames -->
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+
+        <!-- Friendship Timeline -->
+        <div class="sub-block timeline-wrap">
+          <button
+            class="treasure-item pos-w3-shell"
+            type="button"
+            data-treasure-id="shell"
+            data-treasure-name="Moon Shell"
+            data-treasure-msg="You found Treasure #3: The Moon Shell! Every memory with you is one I keep safe."
+            aria-label="Hidden Moon Shell"
+          >🐚</button>
+
+          <div class="sub-heading-block">
+            <span class="universe-eyebrow">Our Friendship Timeline</span>
+            <h3 class="sub-title">Moments That Made Us</h3>
+            <p class="sub-desc">A glowing trail from our first hello to right now.</p>
+          </div>
+          <div class="timeline-track" id="timeline-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         WORLD 04: THE MEMORY CONSTELLATION & MESSAGE CAPSULES
+         ======================================================= -->
+    <section class="world" data-world="4" aria-labelledby="w4-title" hidden>
+      <div class="world-shell">
+        <div class="world-heading-block">
+          <span class="universe-eyebrow">World 04 &bull; Her Own Constellation</span>
+          <h2 class="world-title" id="w4-title">10 Stars That <span class="dancing-accent">Form a Heart</span></h2>
+          <p class="world-sub">
+            Tap every glowing star to reveal a compliment I adore about you. As you open all ten, the constellation lights up into a heart.
+            <strong class="inline-stat">Lit: <span id="star-count">0</span>/10</strong>
+          </p>
+        </div>
+
+        <!-- Interactive 10-Star Heart Constellation -->
+        <div class="constellation-stage glass-panel">
+          <div class="constellation-canvas-wrap">
+            <svg id="constellation-svg" class="constellation-svg" viewBox="0 0 600 480" role="img" aria-label="Heart shaped constellation with 10 clickable stars"></svg>
+          </div>
+
+          <div class="star-reveal-card glass-inner" id="star-reveal-card" aria-live="polite">
+            <span class="universe-eyebrow" id="star-card-label">Tap any star ✦</span>
+            <p class="star-card-quote" id="star-card-text">
+              Each star holds something I adore about you — some funny (Vandrii), some heartfelt (Dikuu &amp; Sweetheart).
+            </p>
+            <p class="star-heart-complete" id="star-heart-complete" hidden>
+              All 10 stars are shining — and honestly, I could write a thousand more. ♡
+            </p>
+          </div>
+        </div>
+
+        <!-- Advanced UI D: Magical Glass Message Capsules -->
+        <div class="sub-block capsules-wrap">
+          <button
+            class="treasure-item pos-w4-crystal"
+            type="button"
+            data-treasure-id="crystal"
+            data-treasure-name="Lavender Crystal"
+            data-treasure-msg="You found Treasure #4: The Lavender Crystal! Rare, radiant, and impossible to replace."
+            aria-label="Hidden Lavender Crystal"
+          >💠</button>
+
+          <div class="sub-heading-block">
+            <span class="universe-eyebrow">Floating Glass Capsules</span>
+            <h3 class="sub-title">Magical Message Capsules</h3>
+            <p class="sub-desc">Click any floating glass capsule to bring it to the center and unseal its hidden note.</p>
+          </div>
+          <div class="capsules-tray" id="capsules-tray"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         WORLD 05: MUSIC ROOM, PERSONALITY QUIZ, MINI GAMES & COUPONS
+         ======================================================= -->
+    <section class="world" data-world="5" aria-labelledby="w5-title" hidden>
+      <div class="world-shell">
+        <div class="world-heading-block">
+          <span class="universe-eyebrow">World 05 &bull; The Happiness Nebula</span>
+          <h2 class="world-title" id="w5-title">Songs, Laughs &amp; <span class="dancing-accent">Little Treats</span></h2>
+          <p class="world-sub">Your personal music room, a funny quiz about you, mini-games, and Bestie Coupons to redeem.</p>
+        </div>
+
+        <!-- NEW #2: Her Personal Music Room -->
+        <div class="glass-panel music-room-panel">
+          <div class="music-room-top">
+            <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+              <div class="vinyl-inner">
+                <span>☾</span>
+              </div>
+            </div>
+            <div class="now-playing-info">
+              <span class="universe-eyebrow">Her Personal Music Room</span>
+              <h3 class="track-title" id="track-title">Moonlight Over Dikuu</h3>
+              <p class="track-mood" id="track-mood">Soft dreamy ambient piano</p>
+              <p class="track-reason" id="track-reason"></p>
+              <div class="track-progress-track">
+                <div class="track-progress-fill" id="track-progress-fill"></div>
+              </div>
+              <div class="player-controls">
+                <button class="btn-ghost btn-sm" id="track-prev-btn" type="button" aria-label="Previous song">&laquo; Prev</button>
+                <button class="btn-pink btn-sm" id="track-play-btn" type="button">▶ Play Song</button>
+                <button class="btn-ghost btn-sm" id="track-next-btn" type="button" aria-label="Next song">Next &raquo;</button>
+              </div>
+            </div>
+          </div>
+          <div class="track-list" id="track-list" role="list"></div>
+        </div>
+
+        <!-- NEW #4: How Well Do You Know Yourself? Quiz + Mini-Games -->
+        <div class="sub-block">
+          <div class="sub-heading-block">
+            <span class="universe-eyebrow">The Happiness Room</span>
+            <h3 class="sub-title">Games &amp; Personality Quiz</h3>
+            <p class="sub-desc">Every completed game unlocks a sweet secret message! Unlocked: <strong id="games-unlocked-count">0</strong>/3</p>
+          </div>
+
+          <div class="game-tabs" role="tablist" aria-label="Happiness Room activities">
+            <button class="game-tab active" type="button" role="tab" aria-selected="true" data-game="quiz">1. Know Yourself Quiz</button>
+            <button class="game-tab" type="button" role="tab" aria-selected="false" data-game="hearts">2. Catch Floating Hearts</button>
+            <button class="game-tab" type="button" role="tab" aria-selected="false" data-game="mood">3. Choose Your Mood</button>
+          </div>
+
+          <!-- Activity 1: Funny Personality Quiz -->
+          <div class="glass-panel game-panel" id="game-quiz">
+            <div id="quiz-container">
+              <span class="universe-eyebrow" id="quiz-step">Question 1 of 5</span>
+              <h4 class="quiz-question" id="quiz-question"></h4>
+              <div class="quiz-options" id="quiz-options"></div>
+            </div>
+            <div class="quiz-result-box" id="quiz-result-box" hidden></div>
+          </div>
+
+          <!-- Activity 2: Catch Hearts -->
+          <div class="glass-panel game-panel" id="game-hearts" hidden>
+            <div class="game-row">
+              <p>Catch <strong>8</strong> glowing pink hearts to unlock a message!</p>
+              <span class="score-pill">Caught: <strong id="hearts-score">0</strong>/8</span>
+            </div>
+            <div class="hearts-arena" id="hearts-arena">
+              <button class="btn-pink" id="start-hearts-btn" type="button">Start Catching ♡</button>
+            </div>
+            <div class="reward-banner" id="reward-hearts" hidden></div>
+          </div>
+
+          <!-- Activity 3: Choose Mood -->
+          <div class="glass-panel game-panel" id="game-mood" hidden>
+            <p class="quiz-question">How is my Dikuu feeling right now?</p>
+            <div class="mood-grid">
+              <button class="mood-btn" type="button" data-mood="happy">😊 Happy &amp; Glowing</button>
+              <button class="mood-btn" type="button" data-mood="vandrii">🙈 Full Vandrii Chaos</button>
+              <button class="mood-btn" type="button" data-mood="tired">🌙 A Little Tired</button>
+              <button class="mood-btn" type="button" data-mood="hug">💜 Need a Warm Hug</button>
+            </div>
+            <div class="reward-banner" id="reward-mood" hidden></div>
+          </div>
+        </div>
+
+        <!-- Coupon Book for Dikuu -->
+        <div class="sub-block coupon-wrap">
+          <button
+            class="treasure-item pos-w5-compass"
+            type="button"
+            data-treasure-id="compass"
+            data-treasure-name="Star Compass"
+            data-treasure-msg="You found Treasure #5: The Star Compass! It always points straight toward good vibes and bestie treats."
+            aria-label="Hidden Star Compass"
+          >🧭</button>
+
+          <div class="sub-heading-block row-split">
+            <div>
+              <span class="universe-eyebrow">Coupon Book for Dikuu</span>
+              <h3 class="sub-title">Official Bestie Coupons</h3>
+              <p class="sub-desc">Tap to redeem — text me the code to claim! Redeemed: <strong id="coupon-count">0</strong>/5</p>
+            </div>
+            <button class="btn-link" id="reset-coupons-btn" type="button">Reset coupons</button>
+          </div>
+          <div class="coupon-grid" id="coupon-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         WORLD 06: A THOUSAND WISHES FOR YOU (Wishing Jar + Butterfly)
+         ======================================================= -->
+    <section class="world" data-world="6" aria-labelledby="w6-title" hidden>
+      <div class="world-shell">
+        <!-- Optional Easter Egg: Hidden Butterfly -> Bonus Letter -->
+        <button
+          class="hidden-butterfly"
+          id="hidden-butterfly-btn"
+          type="button"
+          aria-label="Hidden glowing butterfly"
+          title="A tiny butterfly..."
+        >🦋</button>
+
+        <div class="world-heading-block">
+          <span class="universe-eyebrow">World 06 &bull; The Wishing Moon</span>
+          <h2 class="world-title" id="w6-title">A Thousand Wishes <span class="dancing-accent">for You</span></h2>
+          <p class="world-sub">Tap every twinkling star sealed inside the glass jar for wishes about your happiness, success, dreams, and future.</p>
+        </div>
+
+        <div class="wishing-layout glass-panel">
+          <div class="jar-stage">
+            <div class="jar-lid"></div>
+            <div class="jar-neck"></div>
+            <div class="jar-body" id="wishing-jar" aria-label="Glowing wishing jar"></div>
+          </div>
+          <div class="wish-readout">
+            <span class="universe-eyebrow" id="wish-category">Tap a star ✦</span>
+            <p class="wish-quote" id="wish-text">Every star inside this jar holds a wish I silently make for you, Dikuu.</p>
+            <p class="wish-progress">Wishes opened: <strong id="wish-count">0</strong>/8</p>
+          </div>
+        </div>
+
+        <p class="closing-script">“I hope life is extra kind to you.”</p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         WORLD 07: THE FINAL CINEMATIC SCENE (Moonlit Finale)
+         ======================================================= -->
+    <section class="world" data-world="7" aria-labelledby="w7-title" hidden>
+      <div class="world-shell finale-shell">
+        <!-- Phase A: Locked Gift Box -->
+        <div class="gift-gate glass-panel" id="gift-stage">
+          <span class="universe-eyebrow">World 07 &bull; The Final Secret</span>
+          <h2 class="world-title" id="w7-title">One Last Gift, <span class="dancing-accent">Sweetheart</span></h2>
+          <p class="world-sub">Tap the moonlit gift box to quiet the whole universe and reveal the final scene.</p>
+
+          <button class="moon-gift-box" id="gift-box-btn" type="button" aria-label="Unlock the mystery gift box">
+            <span class="mg-lid"><span class="mg-bow"></span></span>
+            <span class="mg-body"><span class="mg-ribbon"></span><span class="mg-lock">🔒</span></span>
+          </button>
+          <p class="hero-micro-hint">Tap to unlock hearts &amp; moonlight ✧</p>
+        </div>
+
+        <!-- Phase B: Pure Full-Screen Moonlit Cinematic Scene -->
+        <div class="cinematic-finale" id="cinematic-finale" hidden>
+          <div class="giant-pink-moon" aria-hidden="true"></div>
+
+          <div class="finale-photo-frame">
+            <img src="anjali-1.jpg" alt="Anjali smiling beneath the moonlight" />
+          </div>
+
+          <div class="finale-lines" id="finale-lines" aria-live="polite"></div>
+
+          <div class="finale-glow-heart" id="finale-glow-heart" aria-hidden="true" hidden>♡</div>
+
+          <div class="finale-actions" id="finale-actions" hidden>
+            <button class="btn-pink btn-lg" id="launch-secret8-btn" type="button">
+              The Universe Has One More Message ✧
+            </button>
+            <button class="btn-ghost btn-sm" id="restore-chrome-btn" type="button">Show Navigation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECRET 8TH EXPERIENCE: THE UNIVERSE HAS A MESSAGE FOR YOU
+         ======================================================= -->
+    <section class="world secret8-world" data-world="8" aria-labelledby="w8-title" hidden>
+      <div class="secret8-stage">
+        <div class="planet-heart-stage" id="planet-heart-stage">
+          <svg class="heart-connect-svg" id="heart-connect-svg" viewBox="0 0 600 420" aria-hidden="true">
+            <path id="heart-connect-path" d="M300,340 L195,255 L145,165 L205,95 L300,150 L395,95 L455,165 L405,255 Z" />
+          </svg>
+          <!-- 7 planets glide inward into heart formation -->
+          <div id="secret8-planets"></div>
+          <p class="convergence-caption" id="convergence-caption">Gathering all seven worlds into one heart...</p>
+        </div>
+
+        <!-- Final Envelope Descending from the Moon -->
+        <div class="moon-envelope-drop" id="moon-envelope-drop" hidden>
+          <span class="universe-eyebrow">Secret 08 &bull; Bonus Finale</span>
+          <h2 class="world-title" id="w8-title">The Universe Has a <span class="dancing-accent">Message for You</span></h2>
+          <p class="world-sub">This envelope just floated down from the pink moon. Tap it to hear my voice.</p>
+          <button class="final-moon-envelope" id="final-moon-envelope-btn" type="button" aria-label="Open final moon envelope">
+            <span class="fme-flap"></span>
+            <span class="fme-seal">♡</span>
+            <span class="fme-label">For Dikuu ☾</span>
+          </button>
+        </div>
+
+        <!-- Voice Note & Final Keepsake Letter -->
+        <div class="secret8-reveal glass-panel" id="secret8-reveal" hidden>
+          <div class="finale-profile-row">
+            <img src="anjali-4.jpg" alt="Anjali in royal blue" class="s8-avatar" />
+            <div>
+              <span class="universe-eyebrow">Unlocked From the Heart</span>
+              <p class="s8-counter-line" id="finale-live-summary">Still counting every day...</p>
+            </div>
+          </div>
+
+          <div class="s8-letter">
+            <p>
+              Dear Anjali — my <strong>Dikuu</strong>, my chaotic <strong>Vandrii</strong>, and my absolute <strong>Sweetheart</strong>,
+            </p>
+            <p>
+              If life ever feels heavy, lonely, or confusing, come back to this little midnight-purple sky. You are genuinely rare. Thank you for every joke, every late talk, every honest moment, and every laugh that made hard days lighter.
+            </p>
+          </div>
+
+          <div class="voice-glass">
+            <div class="voice-head">
+              <span class="voice-orb" aria-hidden="true">🎙</span>
+              <div>
+                <h3>A Personal Voice Message for You</h3>
+                <p id="voice-status">Playing this gently pauses any background or Music Room audio.</p>
+              </div>
+            </div>
+            <audio id="voice-audio" controls preload="none">
+              <source src="voice-note.mp3" type="audio/mpeg" />
+              Your browser does not support the audio element.
+            </audio>
+            <div class="voice-fallback" id="voice-fallback" hidden>
+              <span>Voice recording not added yet — drop your file at <code>voice-note.mp3</code>!</span>
+              <button class="btn-ghost btn-sm" id="play-chime-btn" type="button">Play Gentle Chime ♪</button>
+            </div>
+          </div>
+
+          <blockquote class="final-mantra">
+            “No matter where life takes us, I hope you never forget how special you are.”
+          </blockquote>
+
+          <div class="s8-actions">
+            <button class="btn-ghost btn-sm" id="back-to-world7-btn" type="button">&larr; Back to Moonlit Finale</button>
+            <button class="btn-pink btn-sm" id="replay-universe-btn" type="button">Replay Little Universe ↺</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Journey Progress Bar -->
+  <footer class="journey-bar" id="journey-bar" hidden>
+    <button class="btn-ghost btn-sm" id="prev-world-btn" type="button">&larr; Previous world</button>
+    <div class="journey-center">
+      <span class="journey-kicker">YOUR JOURNEY</span>
+      <strong class="journey-step-label" id="journey-step-label">01 / 07</strong>
+    </div>
+    <button class="btn-pink btn-sm" id="next-world-btn" type="button">Next world &rarr;</button>
+  </footer>
+
+  <!-- =========================================================
+       MODALS: Capsule / Open-When / Easter Egg / Treasure / Lightbox
+       ========================================================= -->
+  <!-- Shared Dreamy Story Modal -->
+  <div class="dream-modal" id="story-modal" role="dialog" aria-modal="true" aria-labelledby="story-modal-title" hidden>
+    <div class="orbit-backdrop" id="story-modal-backdrop"></div>
+    <div class="dream-modal-card glass-panel" id="story-modal-card">
+      <button class="modal-close" id="story-modal-close" type="button" aria-label="Close popup">&times;</button>
+      <div class="story-modal-icon" id="story-modal-icon" aria-hidden="true">✦</div>
+      <span class="universe-eyebrow" id="story-modal-tag">Secret Note</span>
+      <h3 class="story-modal-title" id="story-modal-title"></h3>
+      <p class="story-modal-body" id="story-modal-body"></p>
+      <button class="btn-pink btn-sm" id="story-modal-ok" type="button">Keep in heart ♡</button>
+    </div>
+  </div>
+
+  <!-- Polaroid Lightbox Modal -->
+  <div class="dream-modal" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="orbit-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-card glass-panel">
+      <button class="modal-close" id="lightbox-close" type="button" aria-label="Close photo">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p class="caveat-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Subtle Toast -->
+  <div class="dream-toast" id="dream-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+  <script src="extras.js"></script>
+  <script src="polish.js"></script>
+  <script src="more.js"></script>
+</body>
+</html>
