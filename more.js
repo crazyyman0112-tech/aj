@@ -1,5 +1,5 @@
 (() => {
-const ME = { birthday: "", gifted: "01-01" }; // "MM-DD"
+const ME = { birthday: "04-19", gifted: "01-01" }; // "MM-DD"
 const $ = id => document.getElementById(id), dlg = document.querySelector("dialog.bc"), body = document.body;
 const make = (p, tag, text = "", cls = "") => { const e = document.createElement(tag); e.textContent = text; e.className = cls; p.append(e); return e; };
 const btn = (p, t, fn) => { const b = make(p, "button", t, "bc-btn"); b.type = "button"; b.onclick = () => fn(b); return b; };
